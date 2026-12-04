@@ -9,7 +9,12 @@ import { loginAction, type FormState } from "@/modules/auth/actions";
 import { Field } from "./field";
 
 export function LoginForm() {
-  const callbackUrl = useSearchParams().get("callbackUrl") ?? "";
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") ?? "";
+  // Permite precargar el formulario desde un link de demo (?email=...&password=...).
+  // Solo completa los campos: el usuario sigue teniendo que apretar "Ingresar".
+  const demoEmail = searchParams.get("email") ?? undefined;
+  const demoPassword = searchParams.get("password") ?? undefined;
   const [state, action, pending] = useActionState<FormState, FormData>(loginAction, {});
   return (
     <form action={action} className="grid gap-4" noValidate>
@@ -27,7 +32,7 @@ export function LoginForm() {
         autoComplete="email"
         inputMode="email"
         required
-        defaultValue={state.values?.email}
+        defaultValue={state.values?.email ?? demoEmail}
         errors={state.fieldErrors?.email}
       />
       <Field
@@ -36,6 +41,7 @@ export function LoginForm() {
         type="password"
         autoComplete="current-password"
         required
+        defaultValue={demoPassword}
         errors={state.fieldErrors?.password}
       />
       <Button type="submit" size="lg" disabled={pending}>
