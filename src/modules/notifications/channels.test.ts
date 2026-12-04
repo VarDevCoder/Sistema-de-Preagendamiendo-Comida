@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { selectChannels } from "./channels";
 
-const base = { userActive: true, email: "ana@prepago.test", emailEnabled: true, pushEnabled: true, pushSubscriptions: 2 };
+const base = { userActive: true, email: "ana@menumatic.test", emailEnabled: true, pushEnabled: true, pushSubscriptions: 2 };
 
 describe("selectChannels", () => {
   it("todos los canales cuando hay proveedor, email y dispositivos", () => {

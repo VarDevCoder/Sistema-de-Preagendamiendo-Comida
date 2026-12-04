@@ -78,7 +78,7 @@ Es idempotente por diseño (mismo mecanismo de `dedupeKey` que cualquier otro ev
 - `npx next build` compila sin errores con Cache Components y Partial Prefetching activados.
 - Migraciones y seed corridos contra una base Neon real (proyecto de desarrollo aparte): 3 restaurantes, 17 platos, ~230 pedidos, 2 planes, billeteras, ledger balanceado.
 - `/`, `/ingresar`, `/cuenta/notificaciones`, `/offline` probadas en navegador a 390 px de ancho.
-- Login con `ana@prepago.test` (demo1234); bandeja de notificaciones funcional: "Marcar todas como leídas" actualiza el contador y quita el estado "sin leer".
+- Login con `ana@menumatic.test` (demo1234); bandeja de notificaciones funcional: "Marcar todas como leídas" actualiza el contador y quita el estado "sin leer".
 - `GET /api/cron/recordatorios` con `Authorization: Bearer $CRON_SECRET`: primera corrida notificó 15 pedidos confirmados para el día siguiente; segunda corrida el mismo día devolvió `notified: 0, alreadyNotified: 15` — confirma que no duplica.
 - Manifest (`/manifest.webmanifest`) válido; Service Worker (`/sw.js`) se registra y queda `active` al cargar la landing.
 - No se pudo verificar en este entorno automatizado: la suscripción push real de punta a punta (requiere el permiso de notificaciones del navegador, que en Chromium headless no se puede otorgar mediante script) y el comportamiento offline real del Service Worker (requiere desconectar la red del navegador, no disponible con las herramientas de este entorno). El código de ambos se revisó y el diseño es correcto; falta la prueba manual en un navegador real.

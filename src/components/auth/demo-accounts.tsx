@@ -1,8 +1,8 @@
 // Cuentas del seed, visibles solo si SHOW_DEMO_ACCOUNTS=true (desarrollo y previews).
 const DEMO = [
-  { role: "Cliente", email: "ana@prepago.test" },
-  { role: "Restaurante", email: "rosa@prepago.test" },
-  { role: "Super admin", email: "admin@prepago.test" },
+  { role: "Cliente", email: "ana@menumatic.test" },
+  { role: "Restaurante", email: "rosa@menumatic.test" },
+  { role: "Super admin", email: "admin@menumatic.test" },
 ];
 
 export function DemoAccounts() {

@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { brand } from "@/lib/brand";
 import { formatMinute } from "@/modules/shared/time";
 import { allergyText, formatDateLong, formatInstant, formatInstantTime, FULFILLMENT_LABEL } from "./format";
 import type { ProductionList } from "./grouping";
@@ -55,7 +56,7 @@ export function makeSanitizer(supported: Set<number>) {
 export async function renderProductionPdf(input: ProductionPdfInput): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(`Lista de producción ${input.date} · ${input.restaurantName}`);
-  doc.setCreator("Prepago");
+  doc.setCreator(brand.name);
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const clean = makeSanitizer(new Set(regular.getCharacterSet()));

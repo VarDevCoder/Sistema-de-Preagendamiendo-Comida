@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarClock, ChefHat, Clock, LayoutDashboard, ListChecks, Settings, SlidersHorizontal, UtensilsCrossed } from "lucide-react";
+import { ChefHat, LayoutDashboard, ListChecks } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Navegación del panel: pestañas con scroll horizontal (mobile-first).
-// Resumen, Pedidos y Producción son de la Fase 7.
+// Resumen, Pedidos y Producción son de la Fase 7. Menú, Modificadores,
+// Disponibilidad, Franjas y Configuración (Fase 3) se agregan cuando existan
+// sus páginas: listarlas antes deja pestañas que dan 404 en la demo pública.
 const ITEMS = [
   { href: "", label: "Resumen", icon: LayoutDashboard },
   { href: "/pedidos", label: "Pedidos", icon: ListChecks },
   { href: "/produccion", label: "Producción", icon: ChefHat },
-  { href: "/menu", label: "Menú", icon: UtensilsCrossed },
-  { href: "/modificadores", label: "Modificadores", icon: SlidersHorizontal },
-  { href: "/disponibilidad", label: "Disponibilidad", icon: CalendarClock },
-  { href: "/franjas", label: "Franjas", icon: Clock },
-  { href: "/configuracion", label: "Configuración", icon: Settings },
 ] as const;
 
 export function PanelNav({ slug }: { slug: string }) {

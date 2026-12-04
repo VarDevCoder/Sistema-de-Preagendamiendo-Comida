@@ -1,4 +1,4 @@
-# Prepago — pedidos anticipados prepagos para restaurantes
+# MenuMatic — pedidos anticipados con pago por adelantado para restaurantes
 
 Marketplace multi-restaurante (PWA mobile-first) donde el cliente paga por adelantado más barato y el restaurante sabe exactamente qué producir.
 
@@ -28,7 +28,7 @@ npm run db:reset       # aplica migraciones y carga datos de ejemplo
 npm run dev
 ```
 
-Cuentas de prueba (contraseña `demo1234`): `ana@prepago.test` (cliente), `rosa@prepago.test` (restaurante), `admin@prepago.test` (super admin). Lista completa en [`docs/fase-2-auth-y-seed.md`](docs/fase-2-auth-y-seed.md).
+Cuentas de prueba (contraseña `demo1234`): `ana@menumatic.test` (cliente), `rosa@menumatic.test` (restaurante), `admin@menumatic.test` (super admin). Lista completa en [`docs/fase-2-auth-y-seed.md`](docs/fase-2-auth-y-seed.md).
 
 ## Deploy en Vercel + Neon
 

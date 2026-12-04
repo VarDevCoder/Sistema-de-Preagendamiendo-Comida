@@ -22,7 +22,8 @@ export function BarChart({
   const band = innerW / Math.max(1, data.length);
   const barW = Math.min(32, band * 0.62);
   const y = (v: number) => pad.top + innerH - (v / max) * innerH;
-  const ticks = [0, max / 2, max];
+  // Son conteos: la línea del medio solo si cae en un entero (nada de "0.5 pedidos").
+  const ticks = Number.isInteger(max / 2) ? [0, max / 2, max] : [0, max];
 
   return (
     <figure className="grid gap-2">
@@ -31,7 +32,7 @@ export function BarChart({
           <g key={t}>
             <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} className="stroke-border" strokeWidth={1} />
             <text x={pad.left - 6} y={y(t) + 3} textAnchor="end" className="fill-muted-foreground text-[9px] tabular-nums">
-              {Number.isInteger(t) ? t : t.toFixed(1)}
+              {t}
             </text>
           </g>
         ))}

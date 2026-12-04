@@ -41,12 +41,12 @@ describe("proveedores de email", () => {
 
   it("Resend: POST a la API con idempotencia; error si responde mal", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
-    const provider = new ResendEmailProvider("re_key", "Prepago <hola@prepago.test>", fetchMock as typeof fetch);
+    const provider = new ResendEmailProvider("re_key", "MenuMatic <hola@menumatic.test>", fetchMock as typeof fetch);
     await provider.send({ to: "a@b.c", subject: "S", html: "<p>h</p>", text: "t", idempotencyKey: "K:EMAIL" });
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
     expect(init.headers).toMatchObject({ Authorization: "Bearer re_key", "Idempotency-Key": "K:EMAIL" });
-    expect(JSON.parse(init.body)).toMatchObject({ from: "Prepago <hola@prepago.test>", to: ["a@b.c"], subject: "S" });
+    expect(JSON.parse(init.body)).toMatchObject({ from: "MenuMatic <hola@menumatic.test>", to: ["a@b.c"], subject: "S" });
 
     fetchMock.mockResolvedValueOnce(new Response("invalid from", { status: 422 }));
     await expect(provider.send({ to: "a@b.c", subject: "S", html: "", text: "" })).rejects.toThrow("422");

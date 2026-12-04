@@ -15,6 +15,9 @@ import { formatDateShort } from "@/modules/production/format";
 import { formatBps, formatGs } from "@/modules/shared/money";
 import { addDays } from "@/modules/shared/time";
 
+// "1 pedido pago" / "3 pedidos pagos".
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 export const metadata: Metadata = { title: "Dashboard" };
 
 type Props = {
@@ -62,7 +65,7 @@ async function Dashboard({ params, searchParams }: Props) {
         <StatTile
           label="Cobrado por adelantado"
           value={formatGs(d.advance.amount)}
-          detail={`${d.advance.orders} pedidos pagos de hoy en adelante, todavía sin entregar`}
+          detail={`${count(d.advance.orders, "pedido pago", "pedidos pagos")} de hoy en adelante, todavía sin entregar`}
         />
         <StatTile label="Pedidos próximos 7 días" value={nextWeekTotal} detail="Confirmados y pagos" />
         <StatTile label="Suscriptores al plan mensual" value={d.subscribers} detail="Con plan activo" />
@@ -89,7 +92,7 @@ async function Dashboard({ params, searchParams }: Props) {
       <p className="-mt-3 text-sm text-muted-foreground">Pedidos pagados en los últimos {period} días (por fecha de pago).</p>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Métricas del período">
-        <StatTile label="Ingresos cobrados" value={formatGs(d.periodTotals.revenue)} detail={`${d.periodTotals.active} pedidos vigentes`} />
+        <StatTile label="Ingresos cobrados" value={formatGs(d.periodTotals.revenue)} detail={count(d.periodTotals.active, "pedido vigente", "pedidos vigentes")} />
         <StatTile
           label="Ahorro de tus clientes"
           value={formatGs(d.periodTotals.savings)}
@@ -98,7 +101,7 @@ async function Dashboard({ params, searchParams }: Props) {
         <StatTile
           label="Tasa de cancelación"
           value={formatBps(d.periodTotals.restaurantCancelRateBps)}
-          detail={`${d.periodTotals.cancelledByRestaurant} cancelados por vos de ${d.periodTotals.paid} pagos`}
+          detail={`${count(d.periodTotals.cancelledByRestaurant, "cancelado", "cancelados")} por vos de ${count(d.periodTotals.paid, "pago", "pagos")}`}
         />
         <StatTile
           label="Cancelados por clientes"

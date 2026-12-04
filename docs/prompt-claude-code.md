@@ -6,7 +6,7 @@ Copiá el bloque de abajo y pegalo en Claude Code, abierto en la carpeta del rep
 
 ```text
 Vas a continuar el desarrollo de este repo: una plataforma (PWA mobile-first) de pedidos
-anticipados prepagos para restaurantes de Asunción. Stack: Next.js 16 (App Router, Cache
+anticipados con pago por adelantado para restaurantes de Asunción. Stack: Next.js 16 (App Router, Cache
 Components) + TypeScript + Prisma 7 + PostgreSQL (Neon en producción, Docker en local) +
 Auth.js v5 + Tailwind v4 + Zod + Vitest. Deploy en Vercel.
 
@@ -67,7 +67,7 @@ PLAN DE TRABAJO (en este orden, una rama por vez):
 1. Para cada rama: git checkout <rama>, git merge main, completar lo que falta según
    docs/relevamiento.md, correr npm test, npm run typecheck, npm run lint, npx next build
    y probar en el navegador a 390 px con las cuentas del seed (contraseña demo1234:
-   ana@prepago.test, rosa@prepago.test, admin@prepago.test). Para tests de integración
+   ana@menumatic.test, rosa@menumatic.test, admin@menumatic.test). Para tests de integración
    usá una base aparte. Commits chicos en español.
 2. Mergear a main en este orden: fase-8 → fase-7 → fase-3 → fase-4 (fase-3 y fase-7
    comparten /panel/[slug]: el layout es de fase-3 y las páginas Resumen/Pedidos/

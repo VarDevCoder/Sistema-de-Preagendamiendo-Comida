@@ -80,7 +80,7 @@ async function DayOrders({ params, searchParams }: Props) {
               <span className="tabular-nums">
                 {formatMinute(slot.startMinute)}–{formatMinute(slot.endMinute)}
               </span>{" "}
-              <span className="font-normal text-muted-foreground">· {active} pedidos</span>
+              <span className="font-normal text-muted-foreground">· {active} {active === 1 ? "pedido" : "pedidos"}</span>
             </h3>
             <ul className="grid gap-3 md:grid-cols-2">
               {slot.orders.map((o) => (

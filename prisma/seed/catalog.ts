@@ -165,7 +165,7 @@ export const RESTAURANTS: RestaurantDef[] = [
       cancelMinute: 18 * 60,
       cancelRefundBps: 10_000,
     },
-    owner: { name: "Rosa Benítez", email: "rosa@prepago.test" },
+    owner: { name: "Rosa Benítez", email: "rosa@menumatic.test" },
     categories: ["Platos del día", "Acompañamientos", "Postres"],
     groups: [
       {
@@ -373,7 +373,7 @@ export const RESTAURANTS: RestaurantDef[] = [
       cancelMinute: 21 * 60,
       cancelRefundBps: 9_000,
     },
-    owner: { name: "Gabriel Sosa", email: "fit@prepago.test" },
+    owner: { name: "Gabriel Sosa", email: "fit@menumatic.test" },
     categories: ["Bowls", "Wraps y ensaladas"],
     groups: [
       {
@@ -541,7 +541,7 @@ export const RESTAURANTS: RestaurantDef[] = [
     ],
     discountTiers: [{ minHoursBefore: 24, discountBps: 1000 }],
     plan: null,
-    owner: { name: "Ramón Ayala", email: "quincho@prepago.test" },
+    owner: { name: "Ramón Ayala", email: "quincho@menumatic.test" },
     categories: ["Parrilla", "Hamburguesas y lomitos"],
     groups: [
       {
@@ -690,7 +690,7 @@ export const CUSTOMERS: CustomerDef[] = [
   {
     key: "ana",
     name: "Ana Benítez",
-    email: "ana@prepago.test",
+    email: "ana@menumatic.test",
     phone: "0981 111 222",
     zone: "centro",
     street: "Palma 520",
@@ -701,7 +701,7 @@ export const CUSTOMERS: CustomerDef[] = [
   {
     key: "maria",
     name: "María Giménez",
-    email: "maria@prepago.test",
+    email: "maria@menumatic.test",
     phone: "0982 333 444",
     zone: "villa-morra",
     street: "Senador Long 1200",
@@ -712,7 +712,7 @@ export const CUSTOMERS: CustomerDef[] = [
   {
     key: "juan",
     name: "Juan Ortiz",
-    email: "juan@prepago.test",
+    email: "juan@menumatic.test",
     phone: "0983 555 666",
     zone: "recoleta",
     street: "Brasilia 940",
@@ -724,7 +724,7 @@ export const CUSTOMERS: CustomerDef[] = [
   {
     key: "sofia",
     name: "Sofía Duarte",
-    email: "sofia@prepago.test",
+    email: "sofia@menumatic.test",
     phone: "0984 777 888",
     zone: "carmelitas",
     street: "Dr. Morra 330",
@@ -742,7 +742,7 @@ export const CUSTOMERS: CustomerDef[] = [
   ].map(([key, name, zone, allergens], i) => ({
     key: key as string,
     name: name as string,
-    email: `${key}@prepago.test`,
+    email: `${key}@menumatic.test`,
     phone: `0985 ${String(100 + i * 37).padStart(3, "0")} ${String(200 + i * 53).padStart(3, "0")}`,
     zone: zone as string,
     street: `Calle ${i + 1} n.º ${100 + i * 11}`,

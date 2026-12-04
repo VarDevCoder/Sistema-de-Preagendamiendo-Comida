@@ -1,5 +1,5 @@
 // =============================================================================
-// Plataforma de pedidos anticipados prepagos — modelo de datos
+// MenuMatic: plataforma de pedidos anticipados con pago por adelantado — modelo de datos
 // =============================================================================
 // Convenciones (ver docs/fase-1-modelo-de-datos.md):
 // - Dinero: Int en guaraníes (PYG, sin decimales).

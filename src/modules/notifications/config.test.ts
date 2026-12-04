@@ -26,7 +26,7 @@ describe("configuración de proveedores", () => {
   });
 
   it("URL base para los links de los emails", () => {
-    expect(appBaseUrl({ NEXT_PUBLIC_APP_URL: "https://prepago.com.py/" })).toBe("https://prepago.com.py");
-    expect(appBaseUrl({ VERCEL_PROJECT_PRODUCTION_URL: "prepago.vercel.app" })).toBe("https://prepago.vercel.app");
+    expect(appBaseUrl({ NEXT_PUBLIC_APP_URL: "https://menumatic.com.py/" })).toBe("https://menumatic.com.py");
+    expect(appBaseUrl({ VERCEL_PROJECT_PRODUCTION_URL: "menumatic.vercel.app" })).toBe("https://menumatic.vercel.app");
   });
 });

@@ -9,7 +9,7 @@ import { dailySeries, forecastMatrix, rateBps, topModifiersByDish, topN, type Pe
 // Definiciones:
 // - "Pagos" = pedidos que llegaron a CONFIRMED (activos, entregados o cancelados después).
 // - El período (7/30 días) se mide por la fecha de pago (confirmedAt): es cuándo
-//   entró la plata, que es lo que importa en un modelo prepago.
+//   entró la plata, que es lo que importa en un modelo de pago anticipado.
 // - "Cobrado por adelantado" = pedidos pagos todavía no entregados con día de servicio hoy o futuro.
 
 const ACTIVE = Prisma.sql`('CONFIRMED','IN_PREPARATION','READY','DELIVERED')`;

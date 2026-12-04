@@ -10,8 +10,10 @@
  * `activate` borra los caches de versiones anteriores.
  */
 
-const VERSION = "v1";
-const PREFIX = "prepago-";
+const VERSION = "v2";
+const PREFIX = "menumatic-";
+// Prefijo de la marca anterior: sus caches se borran al activar.
+const LEGACY_PREFIXES = ["prepago-"];
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
 const STATIC_CACHE = `${PREFIX}static-${VERSION}`;
 const OFFLINE_URL = "/offline";
@@ -52,7 +54,8 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keep = new Set([SHELL_CACHE, STATIC_CACHE]);
       const names = await caches.keys();
-      await Promise.all(names.filter((n) => n.startsWith(PREFIX) && !keep.has(n)).map((n) => caches.delete(n)));
+      const ours = (n) => n.startsWith(PREFIX) || LEGACY_PREFIXES.some((p) => n.startsWith(p));
+      await Promise.all(names.filter((n) => ours(n) && !keep.has(n)).map((n) => caches.delete(n)));
       if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
       await self.clients.claim();
     })(),
@@ -132,7 +135,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "Prepago";
+  const title = data.title || "MenuMatic";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

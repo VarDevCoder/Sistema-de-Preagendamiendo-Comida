@@ -2,7 +2,7 @@
 
 # Guía para agentes
 
-Plataforma de pedidos anticipados prepagos para restaurantes (Asunción, PY). **Antes de trabajar leé [`docs/relevamiento.md`](docs/relevamiento.md)**: especificación, decisiones confirmadas, mapa de rutas, estado y criterios de aceptación por fase.
+Plataforma de pedidos anticipados con pago por adelantado para restaurantes (Asunción, PY). **Antes de trabajar leé [`docs/relevamiento.md`](docs/relevamiento.md)**: especificación, decisiones confirmadas, mapa de rutas, estado y criterios de aceptación por fase.
 
 ## Comandos
 
@@ -15,7 +15,7 @@ npm run typecheck && npm run lint
 npx next build       # verificar antes de commitear (detecta errores de Cache Components)
 ```
 
-Cuentas del seed: contraseña `demo1234` → `ana@prepago.test` (cliente), `rosa@prepago.test` (restaurante), `admin@prepago.test` (super admin).
+Cuentas del seed: contraseña `demo1234` → `ana@menumatic.test` (cliente), `rosa@menumatic.test` (restaurante), `admin@menumatic.test` (super admin).
 
 ## Reglas de dominio (no negociables)
 

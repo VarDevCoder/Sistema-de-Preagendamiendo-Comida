@@ -89,7 +89,7 @@ describe("createRestaurantSchema", () => {
     }
   });
   it("con usuario existente solo pide el email", () => {
-    expect(createRestaurantSchema.safeParse({ ...base, ownerMode: "existing", existingOwnerEmail: "rosa@prepago.test" }).success).toBe(true);
+    expect(createRestaurantSchema.safeParse({ ...base, ownerMode: "existing", existingOwnerEmail: "rosa@menumatic.test" }).success).toBe(true);
     expect(createRestaurantSchema.safeParse({ ...base, ownerMode: "existing", existingOwnerEmail: "" }).success).toBe(false);
   });
   it("rechaza teléfono y email del local inválidos", () => {
@@ -98,7 +98,7 @@ describe("createRestaurantSchema", () => {
       phone: "abc",
       email: "no-es-email",
       ownerMode: "existing",
-      existingOwnerEmail: "rosa@prepago.test",
+      existingOwnerEmail: "rosa@menumatic.test",
     });
     expect(r.success).toBe(false);
   });

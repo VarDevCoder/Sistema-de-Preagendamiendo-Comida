@@ -9,7 +9,7 @@ Documento de referencia para cualquier persona o agente que trabaje en el proyec
 
 ## 1. Producto
 
-Plataforma web **mobile-first, instalable como PWA**, de **pedidos anticipados prepagos** para varios restaurantes (marketplace multi-tenant) en Asunción, Paraguay.
+Plataforma web **mobile-first, instalable como PWA**, de **pedidos anticipados con pago por adelantado** para varios restaurantes (marketplace multi-tenant) en Asunción, Paraguay.
 
 | Para quién | Propuesta de valor |
 |---|---|
@@ -228,7 +228,7 @@ Para continuar con Claude Code: [`prompt-claude-code.md`](prompt-claude-code.md)
 ## 9. Pendientes del dueño del producto
 
 - [ ] Crear el proyecto en **Neon** y el proyecto en **Vercel**; cargar variables (`DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `CRON_SECRET`); correr el seed una vez.
-- [ ] **Nombre de la marca** (hoy "Prepago", se cambia en `src/lib/brand.ts`).
+- [x] **Nombre de la marca**: "MenuMatic" (antes "Prepago", descartado por su connotación en Paraguay). Se cambia en `src/lib/brand.ts`.
 - [ ] Credenciales de **Google OAuth** (opcional).
 - [ ] Credenciales de **Bancard vPOS / Pagopar** cuando se implemente la pasarela real.
 - [ ] Proveedor de **email** (ej. Resend) y claves **VAPID** para push.

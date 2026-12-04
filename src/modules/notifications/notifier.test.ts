@@ -40,7 +40,7 @@ function memoryStore(subs: PushTarget[] = []) {
 const resolved: ResolvedNotification = {
   userId: "u1",
   userActive: true,
-  email: "ana@prepago.test",
+  email: "ana@menumatic.test",
   name: "Ana Benítez",
   orderId: "o1",
   eventKey: "ORDER_CONFIRMED:o1",
@@ -95,7 +95,7 @@ describe("createNotifier", () => {
     expect(rows[0].data.url).toBe("/cuenta/pedidos/K7P-4QX");
     expect(email.sent).toHaveLength(1);
     expect(email.sent[0]).toMatchObject({
-      to: "ana@prepago.test",
+      to: "ana@menumatic.test",
       subject: "Pedido K7P-4QX confirmado",
       idempotencyKey: "ORDER_CONFIRMED:o1:EMAIL",
     });

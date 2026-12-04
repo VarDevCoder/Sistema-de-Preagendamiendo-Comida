@@ -655,7 +655,7 @@ async function main() {
   // Usuarios
   const passwordHash = await hashPassword(PASSWORD);
   await db.user.create({
-    data: { name: "Administración", email: "admin@prepago.test", role: "SUPER_ADMIN", passwordHash },
+    data: { name: "Administración", email: "admin@menumatic.test", role: "SUPER_ADMIN", passwordHash },
   });
   const ownerIds = new Map<string, string>();
   for (const r of RESTAURANTS) {
@@ -1053,7 +1053,7 @@ async function printSummary() {
   if ((ledgerSum._sum.amount ?? 0) !== 0) throw new Error("El ledger no suma 0");
   console.log("Ledger balanceado ✔");
   console.log(`\nContraseña de todas las cuentas de prueba: ${PASSWORD}`);
-  console.log("Cuentas: admin@prepago.test · rosa@ · fit@ · quincho@ · ana@ · maria@ · juan@ · sofia@ (prepago.test)");
+  console.log("Cuentas: admin@menumatic.test · rosa@ · fit@ · quincho@ · ana@ · maria@ · juan@ · sofia@ (menumatic.test)");
 }
 
 main()

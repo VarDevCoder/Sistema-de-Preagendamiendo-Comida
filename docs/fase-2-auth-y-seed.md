@@ -48,9 +48,9 @@ Contraseña de todas las cuentas: **`demo1234`**.
 
 | Rol | Cuentas |
 |---|---|
-| Super admin | `admin@prepago.test` |
-| Restaurante | `rosa@prepago.test` (La Cocina de Doña Rosa), `fit@prepago.test` (Fit Bowl), `quincho@prepago.test` (Parrilla El Quincho) |
-| Cliente | `ana@`, `maria@`, `juan@`, `sofia@`, `carlos@`, `lucia@`, `diego@`, `valeria@`, `martin@`, `camila@` (todas `@prepago.test`) |
+| Super admin | `admin@menumatic.test` |
+| Restaurante | `rosa@menumatic.test` (La Cocina de Doña Rosa), `fit@menumatic.test` (Fit Bowl), `quincho@menumatic.test` (Parrilla El Quincho) |
+| Cliente | `ana@`, `maria@`, `juan@`, `sofia@`, `carlos@`, `lucia@`, `diego@`, `valeria@`, `martin@`, `camila@` (todas `@menumatic.test`) |
 
 Restaurantes:
 
