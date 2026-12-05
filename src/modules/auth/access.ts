@@ -19,7 +19,7 @@ export function homeForRole(role: Role): string {
     case "RESTAURANT_ADMIN":
       return "/panel";
     default:
-      return "/";
+      return "/cuenta";
   }
 }
 

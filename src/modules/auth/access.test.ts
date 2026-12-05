@@ -15,8 +15,8 @@ describe("decideAccess", () => {
   });
 
   it("cada rol solo entra a su área", () => {
-    expect(decideAccess("/admin", "CUSTOMER")).toEqual({ allow: false, redirectTo: "/" });
-    expect(decideAccess("/panel", "CUSTOMER")).toEqual({ allow: false, redirectTo: "/" });
+    expect(decideAccess("/admin", "CUSTOMER")).toEqual({ allow: false, redirectTo: "/cuenta" });
+    expect(decideAccess("/panel", "CUSTOMER")).toEqual({ allow: false, redirectTo: "/cuenta" });
     expect(decideAccess("/admin", "RESTAURANT_ADMIN")).toEqual({ allow: false, redirectTo: "/panel" });
     expect(decideAccess("/panel/menu", "RESTAURANT_ADMIN")).toEqual({ allow: true });
     expect(decideAccess("/admin/restaurantes", "SUPER_ADMIN")).toEqual({ allow: true });
@@ -27,7 +27,7 @@ describe("decideAccess", () => {
   });
 
   it("inicio por rol", () => {
-    expect(homeForRole("CUSTOMER")).toBe("/");
+    expect(homeForRole("CUSTOMER")).toBe("/cuenta");
     expect(homeForRole("RESTAURANT_ADMIN")).toBe("/panel");
     expect(homeForRole("SUPER_ADMIN")).toBe("/admin");
   });
